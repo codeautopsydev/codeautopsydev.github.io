@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opus ولا Sonnet؟ جدول تختار منه | Code Autopsy</title>
+  <meta name="description" content="جدول بسيط: كل نوع شغل وقدامه موديل Claude المناسب، والأرقام بمصادرها.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="../logo.png">
+  <style>
+    :root { --bg: #faf8f3; --card: #fff; --ink: #1d1f2b; --soft: #626779; --edge: #e6e1d6; --accent: #e5344e; --code: #f3f0e8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg) radial-gradient(#e7e2d6 1px, transparent 1px) 0 0 / 22px 22px; color: var(--ink);
+           font: 17px/1.9 "Segoe UI", Tahoma, "Cairo", system-ui, sans-serif; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.15rem 3rem; }
+    header { display: flex; align-items: center; gap: .7rem; margin-bottom: 1.2rem; }
+    header img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--accent); }
+    header b { display: block; } header span { color: var(--soft); font-size: .9rem; }
+    .hero { display: flex; align-items: center; gap: 1rem; }
+    .hero svg { flex: none; }
+    .bubble { background: #fff; border: 3px solid #1b1033; border-radius: 18px; padding: .6rem 1rem; font-weight: 700; position: relative; box-shadow: 4px 4px 0 #1b1033; }
+    h1 { font-size: 1.75rem; line-height: 1.5; margin: .4rem 0 1rem; }
+    h2 { font-size: 1.3rem; margin: 2.2rem 0 .5rem; scroll-margin-top: 1rem; }
+    h2 .n { display:inline-grid; place-items:center; width:1.7em; height:1.7em; border-radius:50%; background: var(--accent); color:#fff; margin-inline-end: .5rem; font-size:.85em; }
+    .pill { display: inline-block; background: var(--accent); color: #fff; border-radius: 99px; padding: .05rem .75rem; font-size: .85rem; }
+    .card { background: var(--card); border: 2px solid #1b1033; border-radius: 14px; padding: 1rem 1.2rem; margin: 1rem 0; box-shadow: 4px 4px 0 #1b1033; }
+    .toc ol { margin: .3rem 0 0; padding-inline-start: 1.3rem; } .toc a { color: var(--ink); }
+    .small { font-size: .9rem; color: var(--soft); margin: .2rem 0; }
+    .cmd { position: relative; direction: ltr; text-align: left; background: #1f2230; color: #f3f1ea; border-radius: 10px;
+           padding: .8rem 1rem; padding-right: 4.2rem; margin: .5rem 0; font: .95rem/1.7 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; }
+    .cmd.ar { direction: rtl; text-align: right; font-family: "Segoe UI", Tahoma, "Cairo", sans-serif; padding-right: 1rem; padding-left: 4.2rem; }
+    .cmd button { position: absolute; top: .45rem; right: .45rem; font: inherit; font-size: .8rem; border: 0; border-radius: 6px;
+                  background: var(--accent); color: #fff; padding: .15rem .6rem; cursor: pointer; }
+    .cmd.ar button { right: auto; left: .45rem; }
+    .hide { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .6rem; }
+    .hide div { background: #fdecea; border-radius: 10px; padding: .6rem; text-align: center; font-weight: 700; font-size: .95rem; }
+    .why { background: #eef5ff; border-radius: 12px; padding: .8rem 1rem; }
+    .src { color: var(--soft); font-size: .88rem; }
+    a { color: var(--accent); }
+    .cta { text-align: center; }
+    .cta a.btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; border-radius: 99px; padding: .5rem 1.4rem; margin: .3rem; font-weight:700; }
+    footer { color: var(--soft); font-size: .88rem; border-top: 1px solid var(--edge); margin-top: 2.5rem; padding-top: 1rem; }
+    @media print { body { background: #fff; font-size: 14px; } .cmd button, .noprint { display: none !important; } main { padding: 0; } h2 { break-after: avoid; } .cmd { break-inside: avoid; } .card, .why, .hide { break-inside: avoid; } .pcover { display: flex !important; } }
+    .pcover { display: none; height: 255mm; flex-direction: column; align-items: center; justify-content: center; text-align: center; break-after: page; gap: 1rem; }
+    .pcover h1 { font-size: 2.6rem; }
+  
+    table { width:100%; border-collapse:collapse; background:#fff; margin:.8rem 0; font-size:.97rem; }
+    th,td { border:1px solid #ddd6c6; padding:.5rem .7rem; text-align:start; vertical-align:top; } th { background:#1b1033; color:#fff; }
+    .day { display:grid; grid-template-columns:3.4rem 1fr; gap:.8rem; background:#fff; border:1px solid #ddd6c6; border-radius:12px; padding:.7rem .9rem; margin:.5rem 0; break-inside:avoid; }
+    .day>b { background:#fff2a8; border-radius:10px; text-align:center; align-self:start; padding:.15rem 0; }
+    .day p { margin:0; } .day .out { color:#1f7a43; font-size:.93rem; } .out:before { content:"✓ خلصت لما: "; font-weight:700; }
+    .goal { background:#eef5ff; border-radius:12px; padding:.6rem 1rem; }
+    @media print { body { font-size:13px; line-height:1.7; } .cmd { padding-top:.4rem; padding-bottom:.4rem; font-size:.85rem; line-height:1.5; } .day { margin:.35rem 0; padding:.45rem .8rem; } .ph { break-after:avoid; } footer { display:none; } tr { break-inside:avoid; } #numbers { break-before:page; margin-top:0; } }
+  </style>
+</head>
+<body>
+<main>
+  <section class="pcover"><img src="../logo.png" width="70" alt=""><span class="pill">درس مجاني من Code Autopsy</span><h1>Opus ولا Sonnet؟<br>جدول تختار منه<br>حسب المهمة</h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" width="300" height="330">
+  <defs><linearGradient id="b300" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f9b"/><stop offset="1" stop-color="#e5344e"/></linearGradient></defs>
+  <ellipse cx="200" cy="425" rx="95.0" ry="10" fill="#1b1033" opacity=".15"/>
+  <g transform="translate(200 420) scale(1.0 1.0) translate(-200 -420)">
+    <path d="M178 84 Q160 40 128 34" stroke="#ff8f9b" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M222 84 Q240 40 272 34" stroke="#ff8f9b" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <circle cx="126" cy="34" r="11" fill="#ff5c74" stroke="#1b1033" stroke-width="4"/>
+    <circle cx="274" cy="34" r="11" fill="#ff5c74" stroke="#1b1033" stroke-width="4"/>
+    <path d="M122 228 L82.0 176.0" stroke="#ff8f9b" stroke-width="14" stroke-linecap="round"/><circle cx="82.0" cy="176.0" r="9" fill="#ff8f9b" stroke="#1b1033" stroke-width="3"/><path d="M122 275 L70.0 275.0" stroke="#ff8f9b" stroke-width="14" stroke-linecap="round"/><path d="M122 322 L74.9 344.0" stroke="#ff8f9b" stroke-width="14" stroke-linecap="round"/><path d="M278 228 L318.0 176.0" stroke="#ff8f9b" stroke-width="14" stroke-linecap="round"/><circle cx="318.0" cy="176.0" r="9" fill="#ff8f9b" stroke="#1b1033" stroke-width="3"/><path d="M278 275 L330.0 275.0" stroke="#ff8f9b" stroke-width="14" stroke-linecap="round"/><path d="M278 322 L325.1 344.0" stroke="#ff8f9b" stroke-width="14" stroke-linecap="round"/>
+    <ellipse cx="200" cy="285" rx="98" ry="118" fill="url(#b300)" stroke="#1b1033" stroke-width="6"/>
+    <rect x="195" y="170" width="10" height="230" rx="5" fill="#7ff3ff" opacity=".9"/>
+    <circle cx="160" cy="255" r="17" fill="#8f2c42"/><circle cx="240" cy="255" r="17" fill="#8f2c42"/>
+    <circle cx="164" cy="325" r="14" fill="#8f2c42"/><circle cx="236" cy="325" r="14" fill="#8f2c42"/>
+    <circle cx="200" cy="132" r="68" fill="url(#b300)" stroke="#1b1033" stroke-width="6"/>
+    <ellipse cx="160" cy="150" rx="11" ry="7" fill="#ff5c86" opacity=".55"/><ellipse cx="240" cy="150" rx="11" ry="7" fill="#ff5c86" opacity=".55"/>
+    <path d="M158 96 L192 104" stroke="#1b1033" stroke-width="7" stroke-linecap="round"/><path d="M208 98 Q226 84 244 92" stroke="#1b1033" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="176" cy="124" rx="16" ry="19" fill="#fff" stroke="#1b1033" stroke-width="4"/><circle cx="181" cy="126" r="9" fill="#1b1033"/><circle cx="184" cy="122" r="2.6" fill="#fff"/><path d="M157 123 A19 22 0 0 1 195 123 Z" fill="#ff8f9b"/><path d="M158 123 L194 123" stroke="#1b1033" stroke-width="5" stroke-linecap="round"/><path d="M160 123 A16 19 0 0 1 192 123" fill="none" stroke="#1b1033" stroke-width="4"/><ellipse cx="224" cy="124" rx="16" ry="19" fill="#fff" stroke="#1b1033" stroke-width="4"/><circle cx="229" cy="126" r="9" fill="#1b1033"/><circle cx="232" cy="122" r="2.6" fill="#fff"/><path d="M205 123 A19 22 0 0 1 243 123 Z" fill="#ff8f9b"/><path d="M206 123 L242 123" stroke="#1b1033" stroke-width="5" stroke-linecap="round"/><path d="M208 123 A16 19 0 0 1 240 123" fill="none" stroke="#1b1033" stroke-width="4"/><clipPath id="mc"><path d="M174 158 Q200 150 226 150 Q220.8 180.88 200 182.8 Q179.2 180.88 174 158 Z"/></clipPath><path d="M174 158 Q200 150 226 150 Q220.8 180.88 200 182.8 Q179.2 180.88 174 158 Z" fill="#4a0f22" stroke="#1b1033" stroke-width="5" stroke-linejoin="round"/><g clip-path="url(#mc)"><ellipse cx="203" cy="178.0" rx="14.3" ry="6.72" fill="#ff7b93"/><rect x="174" y="148" width="52" height="7" fill="#fff"/></g>
+  </g>
+</svg><p class="small">نسخة ديسمبر 2026 · @codeautopsydev</p></section>
+  <header class="noprint"><img src="../logo.png" alt=""><div><b>Code Autopsy</b><span>درس كلمة <bdi dir="ltr">Update</bdi></span></div></header>
+  <div class="hero noprint"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" width="120" height="132">
+  <defs><linearGradient id="b120" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f9b"/><stop offset="1" stop-color="#e5344e"/></linearGradient></defs>
+  <ellipse cx="200" cy="425" rx="95.0" ry="10" fill="#1b1033" opacity=".15"/>
+  <g transform="translate(200 420) scale(1.0 1.0) translate(-200 -420)">
+    <path d="M178 84 Q160 40 128 34" stroke="#ff8f9b" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M222 84 Q240 40 272 34" stroke="#ff8f9b" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <circle cx="126" cy="34" r="11" fill="#ff5c74" stroke="#1b1033" stroke-width="4"/>
+    <circle cx="274" cy="34" r="11" fill="#ff5c74" stroke="#1b1033" stroke-width="4"/>
+    <path d="M122 228 L82.0 176.0" stroke="#ff8f9b" stroke-width="14" stroke-linecap="round"/><circle cx="82.0" cy="176.0" r="9" fill="#ff8f9b" stroke="#1b1033" stroke-width="3"/><path d="M122 275 L70.0 275.0" stroke="#ff8f9b" stroke-width="14" stroke-linecap="round"/><path d="M122 322 L74.9 344.0" stroke="#ff8f9b" stroke-width="14" stroke-linecap="round"/><path d="M278 228 L318.0 176.0" stroke="#ff8f9b" stroke-width="14" stroke-linecap="round"/><circle cx="318.0" cy="176.0" r="9" fill="#ff8f9b" stroke="#1b1033" stroke-width="3"/><path d="M278 275 L330.0 275.0" stroke="#ff8f9b" stroke-width="14" stroke-linecap="round"/><path d="M278 322 L325.1 344.0" stroke="#ff8f9b" stroke-width="14" stroke-linecap="round"/>
+    <ellipse cx="200" cy="285" rx="98" ry="118" fill="url(#b120)" stroke="#1b1033" stroke-width="6"/>
+    <rect x="195" y="170" width="10" height="230" rx="5" fill="#7ff3ff" opacity=".9"/>
+    <circle cx="160" cy="255" r="17" fill="#8f2c42"/><circle cx="240" cy="255" r="17" fill="#8f2c42"/>
+    <circle cx="164" cy="325" r="14" fill="#8f2c42"/><circle cx="236" cy="325" r="14" fill="#8f2c42"/>
+    <circle cx="200" cy="132" r="68" fill="url(#b120)" stroke="#1b1033" stroke-width="6"/>
+    <ellipse cx="160" cy="150" rx="11" ry="7" fill="#ff5c86" opacity=".55"/><ellipse cx="240" cy="150" rx="11" ry="7" fill="#ff5c86" opacity=".55"/>
+    <path d="M158 96 L192 104" stroke="#1b1033" stroke-width="7" stroke-linecap="round"/><path d="M208 98 Q226 84 244 92" stroke="#1b1033" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="176" cy="124" rx="16" ry="19" fill="#fff" stroke="#1b1033" stroke-width="4"/><circle cx="181" cy="126" r="9" fill="#1b1033"/><circle cx="184" cy="122" r="2.6" fill="#fff"/><path d="M157 123 A19 22 0 0 1 195 123 Z" fill="#ff8f9b"/><path d="M158 123 L194 123" stroke="#1b1033" stroke-width="5" stroke-linecap="round"/><path d="M160 123 A16 19 0 0 1 192 123" fill="none" stroke="#1b1033" stroke-width="4"/><ellipse cx="224" cy="124" rx="16" ry="19" fill="#fff" stroke="#1b1033" stroke-width="4"/><circle cx="229" cy="126" r="9" fill="#1b1033"/><circle cx="232" cy="122" r="2.6" fill="#fff"/><path d="M205 123 A19 22 0 0 1 243 123 Z" fill="#ff8f9b"/><path d="M206 123 L242 123" stroke="#1b1033" stroke-width="5" stroke-linecap="round"/><path d="M208 123 A16 19 0 0 1 240 123" fill="none" stroke="#1b1033" stroke-width="4"/><clipPath id="mc"><path d="M174 158 Q200 150 226 150 Q220.8 180.88 200 182.8 Q179.2 180.88 174 158 Z"/></clipPath><path d="M174 158 Q200 150 226 150 Q220.8 180.88 200 182.8 Q179.2 180.88 174 158 Z" fill="#4a0f22" stroke="#1b1033" stroke-width="5" stroke-linejoin="round"/><g clip-path="url(#mc)"><ellipse cx="203" cy="178.0" rx="14.3" ry="6.72" fill="#ff7b93"/><rect x="174" y="148" width="52" height="7" fill="#fff"/></g>
+  </g>
+</svg><h1>Opus ولا Sonnet؟ جدول تختار منه حسب المهمة</h1></div>
+  <div class="card"><b>الإجابة في سطرين:</b> ابدأ بـ <b style="color:#1f7a43">Sonnet</b> في الشغل اليومي الواضح. وروح لـ <b style="color:#e5344e">Opus</b> لما المشكلة تبقى صعبة أو داخلة في ملفات كتير، أو لما <b style="color:#1f7a43">Sonnet</b> يغلط مرتين في نفس الحاجة.</div>
+
+  <h2 id="table"><span class="n">1</span>الجدول</h2>
+  <table><tr><th>الشغل</th><th>ابدأ بـ</th><th>ليه</th></tr><tr><td>صفحة أو زرار أو form جديد</td><td><b style="color:#1f7a43">Sonnet</b></td><td>المطلوب واضح، والنتيجة تتشاف بسرعة</td></tr><tr><td>شرح كود أو مكتبة</td><td><b style="color:#1f7a43">Sonnet</b></td><td>مش محتاج تفكير طويل</td></tr><tr><td>تصليح باج إنت عارف مكانه</td><td><b style="color:#1f7a43">Sonnet</b></td><td>اديله الـ error والملف</td></tr><tr><td>كتابة تستات لكود موجود</td><td><b style="color:#1f7a43">Sonnet</b></td><td>راجع إن التست بيفشل لما الكود يغلط</td></tr><tr><td>مراجعة تعديل صغير، أو تقرير، أو تلخيص</td><td><b style="color:#1f7a43">Sonnet</b></td><td>شغل متكرر، والسعر بيفرق فيه</td></tr><tr><td>باج محدش فاهمه، أو بيظهر ساعات بس</td><td><b style="color:#e5344e">Opus</b></td><td>محتاج يربط بين كذا مكان</td></tr><tr><td>تعديل داخل في ملفات كتير</td><td><b style="color:#e5344e">Opus</b></td><td>الغلطة هنا بتتعمل في أكتر من مكان</td></tr><tr><td>قرار في تصميم المشروع أو الداتابيز</td><td><b style="color:#e5344e">Opus</b></td><td>القرار الغلط بيتصلح بعد شهور</td></tr><tr><td>ملف طويل مليان جداول ورسومات</td><td><b style="color:#e5344e">Opus</b></td><td>Anthropic بتقول إن ده من أكتر الحاجات اللي اتحسنت فيه</td></tr><tr><td>مراجعة كود فيه فلوس أو صلاحيات</td><td><b style="color:#e5344e">Opus</b></td><td>وراجعه بنفسك برضه</td></tr></table>
+  <p class="small">التقسيمة دي رأينا، مبنية على كلام Anthropic عن استخدام كل موديل. مش نتيجة اختبار لكل سطر.</p>
+
+  <h2 id="numbers"><span class="n">2</span>الأرقام</h2>
+  <p>اختبار <bdi dir="ltr">FrontierCode 2.0</bdi> بيقيس هل صاحب المشروع هيقبل الكود ده ولا لأ. مش بس الكود شغال ولا لأ.</p>
+  <table><tr><th>الموديل</th><th>النتيجة</th><th>السعر لكل مليون token</th></tr>
+  <tr><td><bdi dir="ltr">Opus 5.6</bdi></td><td>57.6%</td><td>4$ داخل، 20$ خارج</td></tr>
+  <tr><td><bdi dir="ltr">Sonnet 5.6</bdi></td><td>52.1%</td><td>2$ داخل، 10$ خارج</td></tr>
+  <tr><td><bdi dir="ltr">Opus 5.5</bdi> (القديم)</td><td>47.3%</td><td>4$ داخل، 20$ خارج</td></tr>
+  <tr><td><bdi dir="ltr">Sonnet 5.5</bdi> (القديم)</td><td>42.2%</td><td>2$ داخل، 10$ خارج</td></tr></table>
+  <div class="why"><b>خد بالك:</b> أرقام 5.6 أعلنتها Anthropic عن موديلاتها، على مجهود <bdi dir="ltr">Xhigh</bdi>. وأرقام 5.5 من شركة <bdi dir="ltr">Cognition</bdi> صاحبة الاختبار، على أعلى مجهود. والنتايج دي مش اللي هتشوفها على المجهود العادي: على <bdi dir="ltr">Medium</bdi> مثلاً <bdi dir="ltr">Sonnet 5.6</bdi> جاب 47%.</div>
+
+  <h2 id="switch"><span class="n">3</span>تغيّر الموديل إزاي</h2>
+  <p>في موقع Claude أو التطبيق، من اسم الموديل جنب خانة الكتابة. ولو حسابك مجاني، فإنت على <bdi dir="ltr">Sonnet 5.6</bdi> لوحدك. وفي <bdi dir="ltr">Claude Code</bdi>:</p>
+  <div class="cmd">/model<button type="button">انسخ</button></div>
+  <p>ولو عايز توفّر، قلل المجهود في المهام البسيطة:</p>
+  <div class="cmd">/effort low<button type="button">انسخ</button></div>
+  <p class="small"><bdi dir="ltr">Sonnet 5.6</bdi> بيكلف حوالي 10% زيادة عن اللي قبله في <bdi dir="ltr">Claude Code</bdi> على الإعداد العادي، لأنه بيستخدم أدوات أكتر. و<bdi dir="ltr">Anthropic</bdi> نفسها بتنصح بـ <bdi dir="ltr">Low</bdi> لو التكلفة فارقة معاك.</p>
+
+  <h2 id="hand"><span class="n">4</span>لما Sonnet يغلط مرتين</h2>
+  <p>متكررش نفس الطلب. اطلب منه الملخص ده، وبعدين افتح شات جديد على <b style="color:#e5344e">Opus</b> وحطه في أوله:</p>
+  <div class="cmd ar">اكتبلي ملخص أبعته لموديل تاني يكمل:
+- المطلوب بالظبط، وإزاي نعرف إنه خلص.
+- جربنا إيه، وليه منفعش.
+- الملفات المهمة ورسالة الخطأ كاملة.
+- متقترحش حل، اكتب الحقايق بس.<button type="button">انسخ</button></div>
+
+  <h2 id="test"><span class="n">5</span>جرب على شغلك إنت في ربع ساعة</h2>
+  <ol><li>اختار 3 مهام خلصتهم قبل كده، وعارف الحل الصح: سهلة ومتوسطة وصعبة.</li><li>ابعت نفس الطلب بالحرف للموديلين، كل واحد في شات جديد.</li><li>اكتب لكل واحد: نفع من أول مرة؟ صلّحت بإيدك قد إيه؟</li><li>لو النتيجة قريبة، خليك على <b style="color:#1f7a43">Sonnet</b>.</li></ol>
+
+  <h2 id="sources">المصادر</h2>
+  <ul class="src"><li>إعلان Anthropic، 21 ديسمبر 2026: <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"><bdi dir="ltr">anthropic.com/claude-opus-5-6-and-sonnet-5-6</bdi></a></li><li>Cognition، صاحبة الاختبار: <a href="https://cognition.com/blog/frontier-code-2.0"><bdi dir="ltr">cognition.com/blog/frontier-code-2.0</bdi></a></li><li>أوامر Claude Code: <a href="https://code.claude.com/docs/en/commands"><bdi dir="ltr">code.claude.com/docs/en/commands</bdi></a></li></ul>
+  <p class="src">الأرقام اتراجعت يوم 22 ديسمبر 2026. الموديلات بتتغير بسرعة، فراجع المصدر لو بتقرا ده بعدها بكتير.</p>
+  <div class="cta card"><p><b>كل يوم درس جديد في الـ AI والبرمجة بالمصري</b></p><a class="btn" href="https://www.youtube.com/@codeautopsydev?sub_confirmation=1">اشترك في يوتيوب</a><a class="btn" href="https://www.instagram.com/codeautopsydev/">تابعنا على إنستجرام</a></div>
+  <footer>Code Autopsy · @codeautopsydev</footer>
+</main>
+<script>
+  document.querySelectorAll('.cmd button').forEach((b) => b.addEventListener('click', async () => {
+    const text = b.parentElement.firstChild.textContent.trim();
+    try { await navigator.clipboard.writeText(text); b.textContent = 'اتنسخ ✓'; } catch (e) { b.textContent = 'انسخ بإيدك'; }
+    setTimeout(() => (b.textContent = 'انسخ'), 1500);
+  }));
+</script>
+</body>
+</html>

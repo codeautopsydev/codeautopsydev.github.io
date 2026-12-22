@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5 عادات بتخلّص ليمت Claude Code، وتبطلها إزاي | Code Autopsy</title>
+  <meta name="description" content="الدرس الكامل من الفيديو: 5 عادات بتحرق استخدامك في Claude Code، والأوامر اللي بتوفّر، من الدوكس الرسمية.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="../logo.png">
+  <style>
+    :root { --bg: #faf8f3; --card: #fff; --ink: #1d1f2b; --soft: #626779; --edge: #e6e1d6; --accent: #d9603b; --code: #f3f0e8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg) radial-gradient(#e7e2d6 1px, transparent 1px) 0 0 / 22px 22px; color: var(--ink);
+           font: 17px/1.9 "Segoe UI", Tahoma, system-ui, sans-serif; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.15rem 3rem; }
+    header { display: flex; align-items: center; gap: .7rem; margin-bottom: 1.5rem; }
+    header img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--accent); }
+    header b { display: block; } header span { color: var(--soft); font-size: .9rem; }
+    h1 { font-size: 1.75rem; line-height: 1.5; margin: .4rem 0 1rem; }
+    h2 { font-size: 1.3rem; margin: 2.4rem 0 .6rem; scroll-margin-top: 1rem; }
+    h2 .n { color: var(--accent); margin-inline-end: .35rem; }
+    .pill { display: inline-block; background: var(--accent); color: #fff; border-radius: 99px; padding: .05rem .75rem; font-size: .85rem; }
+    .card { background: var(--card); border: 1px solid var(--edge); border-radius: 14px; padding: 1rem 1.2rem; margin: 1rem 0; }
+    .toc ol { margin: .3rem 0 0; padding-inline-start: 1.3rem; } .toc a { color: var(--ink); }
+    bdi.en { font-family: Consolas, "Cascadia Mono", monospace; font-size: .92em; background: var(--code); border-radius: 5px; padding: 0 .3rem; }
+    .cmd { position: relative; direction: ltr; text-align: left; background: #1f2230; color: #f3f1ea; border-radius: 10px;
+           padding: .8rem 1rem; margin: .6rem 0; font: .95rem/1.6 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; }
+    .cmd button { position: absolute; top: .45rem; right: .45rem; font: inherit; font-size: .8rem; border: 0; border-radius: 6px;
+                  background: var(--accent); color: #fff; padding: .15rem .6rem; cursor: pointer; }
+    .bad, .good { padding: .5rem .8rem; border-radius: 8px; margin: .35rem 0; }
+    .bad { background: #fdecea; } .good { background: #e9f6ec; }
+    .src { color: var(--soft); font-size: .88rem; }
+    a { color: var(--accent); }
+    .cta { text-align: center; }
+    .cta a.btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; border-radius: 99px; padding: .5rem 1.4rem; margin: .3rem; }
+    footer { color: var(--soft); font-size: .88rem; border-top: 1px solid var(--edge); margin-top: 2.5rem; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="../logo.png" alt="">
+    <div><b>Code Autopsy</b><span>الدرس الكامل من الفيديو</span></div>
+  </header>
+
+  <span class="pill">توفير الاستخدام</span>
+  <h1>5 عادات بتخلّص ليمت <bdi dir="ltr">Claude Code</bdi>، وتبطلها إزاي</h1>
+  <p>كل رسالة بتبعتها بيتبعت معاها كل اللي قبلها في الشات. فكل ما الكلام القديم يكتر، كل رسالة جديدة بتاكل أكتر.
+    هنا الخمس عادات اللي في الفيديو، وكل واحدة معاها الأمر اللي يصلّحها. كل المعلومات من الدوكس الرسمية، والمصادر في آخر الصفحة.</p>
+
+  <nav class="card toc" aria-label="في الصفحة دي">
+    <b>في الصفحة دي</b>
+    <ol>
+      <li><a href="#clear">شات واحد لكل حاجة</a></li>
+      <li><a href="#prompt">طلب مبهم</a></li>
+      <li><a href="#claudemd">ملف <bdi dir="ltr">CLAUDE.md</bdi> طويل</a></li>
+      <li><a href="#model">أقوى موديل لكل حاجة</a></li>
+      <li><a href="#usage">مش بتبص على الاستهلاك</a></li>
+      <li><a href="#plan">زيادة: خطط الأول</a></li>
+      <li><a href="#sources">المصادر</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="clear"><span class="n">1</span>شات واحد لكل حاجة</h2>
+  <p>باج، بعدين فيتشر، بعدين سؤال عن حاجة تانية خالص، وكله في نفس الشات. الكلام القديم ده بيتحسب عليك في كل رسالة جديدة.
+    الدوكس بتقول إن الكلام القديم اللي ملوش لازمة بيضيّع <bdi class="en">tokens</bdi> في كل رسالة بعده.</p>
+  <p>الحل: أول ما تخلص مهمة وتبدأ حاجة ملهاش علاقة بيها، امسح وابدأ على نضيف:</p>
+  <div class="cmd">/clear<button type="button">انسخ</button></div>
+  <p>لو عايز ترجع للشات القديم بعدين، سمّيه وإنت خارج منه، وارجعله بـ <bdi class="en">/resume</bdi>:</p>
+  <div class="cmd">/clear bug-fix
+/resume<button type="button">انسخ</button></div>
+  <p>ولو لسه محتاج نفس الشغلانة بس الشات طوّل، لخّصه بدل ما تمسحه، وقوله يركز على إيه:</p>
+  <div class="cmd">/compact Focus on code samples and API usage<button type="button">انسخ</button></div>
+
+  <h2 id="prompt"><span class="n">2</span>طلب مبهم</h2>
+  <p>الطلب المبهم بيخليه يقرا ملفات كتير يدوّر على المقصود. الطلب المحدد بيوصله للمكان على طول.</p>
+  <div class="bad">❌ <bdi dir="ltr">improve this codebase</bdi></div>
+  <div class="good">✓ <bdi dir="ltr">add input validation to the login function in auth.ts</bdi></div>
+  <p>المثالين دول من الدوكس نفسها. قول اسم الملف، واسم الدالة، والمشكلة بالظبط.</p>
+
+  <h2 id="claudemd"><span class="n">3</span>ملف <bdi dir="ltr">CLAUDE.md</bdi> طويل</h2>
+  <p>الملف ده بيتحمّل في أول كل جلسة، فكل سطر فيه بتدفعه كل مرة. الدوكس بتنصح تخليه أقل من 200 سطر وفيه الأساسيات بس.</p>
+  <p>الشغلانات المتخصصة (طريقة رفع، طريقة مراجعة) انقلها لـ <bdi class="en">skills</bdi>: دي مبتتحمّلش غير لما تتطلب.</p>
+
+  <h2 id="model"><span class="n">4</span>أقوى موديل لكل حاجة</h2>
+  <p>الدوكس بتقول: ابدأ بـ <bdi class="en">Opus</bdi> للشغل الكبير اللي فيه خطوات كتير، وحوّل لـ <bdi class="en">Sonnet</bdi>، وهو أرخص، للمهام الخفيفة الواضحة.</p>
+  <div class="cmd">/model<button type="button">انسخ</button></div>
+  <p>وتقدر كمان تقلل مستوى التفكير للمهام البسيطة:</p>
+  <div class="cmd">/effort<button type="button">انسخ</button></div>
+
+  <h2 id="usage"><span class="n">5</span>مش بتبص على الاستهلاك</h2>
+  <p>متستناش لما الليمت يخلص. الأمر ده بيوريك استهلاك الجلسة والتكلفة التقديرية، وتوزيع الاستخدام:</p>
+  <div class="cmd">/usage<button type="button">انسخ</button></div>
+  <p>والأمر ده بيوريك إيه اللي واكل المساحة في الشات دلوقتي (زي أدوات <bdi class="en">MCP</bdi>):</p>
+  <div class="cmd">/context<button type="button">انسخ</button></div>
+  <p>ولو فيه سيرفرات <bdi class="en">MCP</bdi> مش بتستخدمها، اقفلها من هنا:</p>
+  <div class="cmd">/mcp<button type="button">انسخ</button></div>
+
+  <h2 id="plan"><span class="n">+</span>زيادة: خطط الأول</h2>
+  <p>في المهمة الكبيرة، استخدم <bdi class="en">Plan mode</bdi>: يخطط الأول وإنت توافق، بدل ما يكتب كتير وتعيد. بتشغله بـ <bdi class="en">Shift+Tab</bdi>.
+    والدوكس بتقول كمان: لو شفته ماشي غلط، دوس <bdi class="en">Esc</bdi> ووقّفه بدري.</p>
+
+  <h2 id="sources">المصادر</h2>
+  <ul class="src">
+    <li>صفحة <bdi dir="ltr">Manage costs effectively</bdi> في دوكس <bdi dir="ltr">Claude Code</bdi>:
+      <a href="https://code.claude.com/docs/en/costs" dir="ltr">code.claude.com/docs/en/costs</a>، اتقرت يوم 20 ديسمبر 2026.</li>
+    <li>تشغيل <bdi dir="ltr">Plan mode</bdi> بـ <bdi dir="ltr">Shift+Tab</bdi>: صفحة <bdi dir="ltr">Permission modes</bdi>،
+      <a href="https://code.claude.com/docs/en/permission-modes" dir="ltr">code.claude.com/docs/en/permission-modes</a>.</li>
+    <li>أسماء الأوامر ممكن تتغير مع التحديثات. لو أمر ما اشتغلش عندك، شوف الصفحة دي.</li>
+  </ul>
+
+  <div class="card cta">
+    <b>عايز الدروس الجاية؟</b>
+    <p>فيديو جديد كل يوم، بالعربي على إنستجرام وتيك توك، وبالإنجليزي على يوتيوب.</p>
+    <a class="btn" href="https://www.instagram.com/codeautopsydev/" rel="noopener">تابعنا على إنستجرام</a>
+    <a class="btn" href="https://www.youtube.com/@codeautopsydev?sub_confirmation=1" rel="noopener">القناة على يوتيوب</a>
+  </div>
+
+  <footer>الصفحة دي مفيهاش كوكيز ولا تتبع، ومبتحفظش أي حاجة. <bdi dir="ltr">Claude Code</bdi> منتج من <bdi dir="ltr">Anthropic</bdi> ومالوش علاقة بالقناة.</footer>
+</main>
+<script>
+  document.querySelectorAll('.cmd button').forEach((b) => b.addEventListener('click', async () => {
+    const text = b.parentElement.firstChild.textContent.trim();
+    try { await navigator.clipboard.writeText(text); b.textContent = 'اتنسخ ✓'; } catch { b.textContent = 'انسخ بإيدك'; }
+    setTimeout(() => { b.textContent = 'انسخ'; }, 1500);
+  }));
+</script>
+</body>
+</html>
